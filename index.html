@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>コラボナビ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero compact-hero">
+        <nav class="topnav" aria-label="メイン">
+          <div class="brand">
+            <span>コラボナビ</span>
+            <small>授業録画・文字起こしから、教員同士のコラボを見つける</small>
+          </div>
+          <div class="nav-actions">
+            <span class="publish-status">全教員公開</span>
+            <button class="ghost compact" data-open="upload">録画を取り込む</button>
+            <button class="primary compact">Google連携</button>
+          </div>
+        </nav>
+
+        <section class="hero-grid compact-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Teacher collaboration navigator</p>
+            <h1>他授業を把握して、コラボ候補を見つけ、授業案まで作る。</h1>
+            <p class="lead">
+              録画・文字起こし・進度情報をもとに、神山まるごと高専らしい教科横断の授業づくりを支援します。
+            </p>
+          </div>
+          <aside class="spotlight-card">
+            <p class="eyebrow">操作案内</p>
+            <h2>タブで画面を切り替え</h2>
+            <p>授業カード、進度の詳細、コラボ候補を押すと右側の詳細や授業案が切り替わります。</p>
+          </aside>
+        </section>
+      </header>
+
+      <section class="global-bar">
+        <label class="global-search">
+          <span>検索</span>
+          <input id="globalSearch" type="search" placeholder="授業名・キーワード・先生名で検索" />
+        </label>
+        <nav class="app-tabs" aria-label="画面切り替え">
+          <button class="active" data-view="dashboard">ダッシュボード</button>
+          <button data-view="lessons">授業一覧</button>
+          <button data-view="progress">進度確認</button>
+          <button data-view="collab">コラボ案</button>
+        </nav>
+      </section>
+
+      <section class="app-layout">
+        <aside class="filters">
+          <h2>絞り込み</h2>
+          <label>教科
+            <select id="filterSubject">
+              <option value="all">すべて</option>
+              <option value="数学">数学</option>
+              <option value="英語">英語</option>
+              <option value="社会">社会</option>
+              <option value="デザイン">デザイン</option>
+              <option value="テクノロジー">テクノロジー</option>
+              <option value="アントレ">アントレ</option>
+            </select>
+          </label>
+          <label>学年
+            <select id="filterGrade">
+              <option value="all">すべて</option>
+              <option value="1年">1年</option>
+              <option value="2年">2年</option>
+              <option value="3年">3年</option>
+              <option value="4年">4年</option>
+            </select>
+          </label>
+          <label>年度
+            <select id="filterYear">
+              <option value="all">すべて</option>
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </label>
+          <label>担当教員
+            <select id="filterTeacher">
+              <option value="all">すべて</option>
+              <option value="石川先生">石川先生</option>
+              <option value="田中先生">田中先生</option>
+              <option value="佐藤先生">佐藤先生</option>
+              <option value="山本先生">山本先生</option>
+            </select>
+          </label>
+          <button class="ghost" id="resetFilters">条件リセット</button>
+        </aside>
+
+        <section class="workspace">
+          <section class="view active" id="dashboard">
+            <article class="top-collab">
+              <div>
+                <p class="eyebrow">注目コラボ候補</p>
+                <h2>統計から未来サービスの英語ピッチへ</h2>
+                <p>関連度 92%。数学の統計的な根拠と、英語のFuture Scenario Pitchが同じ時期に進んでいます。</p>
+              </div>
+              <div class="top-actions-card">
+                <button class="primary" data-open-collab="c1">授業案を開く</button>
+                <button class="ghost" data-open-lesson="l1">起点授業を見る</button>
+              </div>
+            </article>
+
+            <section class="quick-lanes">
+              <button class="lane-button" data-view-target="progress"><b>進度を確認</b><span>他教科が今どこまで進んでいるか見る</span></button>
+              <button class="lane-button" data-view-target="collab"><b>候補を比較</b><span>関連度や理由を見比べる</span></button>
+              <button class="lane-button" data-open-collab="c1"><b>授業案を作成</b><span>スライド・ワークシート・評価案へ</span></button>
+            </section>
+
+            <section class="summary-grid">
+              <article><span>登録授業数</span><strong id="summaryLessons">6</strong></article>
+              <article><span>教科数</span><strong>6</strong></article>
+              <article><span>コラボ候補数</span><strong>3</strong></article>
+              <article><span>最新授業日</span><strong>7/3</strong></article>
+            </section>
+
+            <section class="two-column">
+              <article class="panel">
+                <h2>最近の進度</h2>
+                <div id="dashboardProgress" class="progress-mini"></div>
+              </article>
+              <article class="panel">
+                <h2>おすすめコラボ候補</h2>
+                <div id="dashboardCollabs" class="collab-mini"></div>
+              </article>
+            </section>
+
+            <section class="panel">
+              <h2>検索・絞り込み結果</h2>
+              <div id="dashboardResults" class="result-grid"></div>
+            </section>
+          </section>
+
+          <section class="view" id="lessons">
+            <div class="split-view">
+              <section class="panel">
+                <h2>授業カード一覧</h2>
+                <div id="lessonList" class="lesson-list"></div>
+              </section>
+              <section class="panel detail-panel">
+                <h2>授業詳細</h2>
+                <div id="lessonDetail"></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="view" id="progress">
+            <section class="panel">
+              <h2>授業日順の進度リスト</h2>
+              <div id="progressList" class="progress-list"></div>
+            </section>
+          </section>
+
+          <section class="view" id="collab">
+            <section class="panel origin-select">
+              <label>起点授業
+                <select id="originLesson"></select>
+              </label>
+            </section>
+            <div class="split-view">
+              <section class="panel">
+                <h2>コラボ候補一覧</h2>
+                <div id="collabList" class="collab-list"></div>
+              </section>
+              <section class="panel detail-panel">
+                <h2>コラボ案詳細</h2>
+                <div id="collabDetail"></div>
+              </section>
+            </div>
+          </section>
+        </section>
+      </section>
+    </main>
+
+    <dialog class="modal" id="upload">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">取り込み</p>
+          <h2>授業後、自動で授業データへ</h2>
+        </div>
+        <button class="icon" data-close>×</button>
+      </div>
+      <div class="upload-flow">
+        <article><b>カレンダー</b><span>授業予定と担当教員を認識します。</span></article>
+        <article><b>録画/文字起こし</b><span>MeetやDriveの録画リンクを拾います。</span></article>
+        <article><b>全教員公開</b><span>授業データとコラボ候補に反映します。</span></article>
+      </div>
+      <p class="modal-note">前提: 教員向けプロダクトとして、授業後に自動公開します。</p>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
